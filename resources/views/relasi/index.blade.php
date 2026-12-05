@@ -23,6 +23,8 @@
         th, td { padding: 12px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
         th { background: #f1f5f9; }
         code { color: #6d28d9; }
+        pre { overflow-x: auto; padding: 16px; color: #e2e8f0; background: #0f172a; border-radius: 10px; }
+        pre code { color: inherit; }
         @media (max-width: 760px) { .diagram { grid-template-columns: 1fr 1fr; } }
         @media (max-width: 480px) { body { padding: 18px 12px; } header, section { padding: 18px; } .diagram { grid-template-columns: 1fr; } }
     </style>
@@ -57,6 +59,13 @@
         </div>
         <p><strong>Catatan desain:</strong> Relasi 1:1 Peminjaman-Pengembalian memakai FK UNIQUE. Relasi N:M Peminjaman-Alat dipecah melalui DETAIL_PEMINJAMAN; pasangan <code>id_peminjaman</code> dan <code>id_alat</code> sebaiknya diberi batasan UNIQUE agar alat yang sama tidak tercatat dua kali dalam satu transaksi.</p>
     </section>
-</main>
+    <section>
+        <h2>Index pada Kolom Nama Alat</h2>
+        <p>Query SQL untuk membuat index biasa pada kolom <code>nama_alat</code>:</p>
+        <pre><code>CREATE INDEX idx_alat_nama_alat ON alat (nama_alat);</code></pre>
+        <p>Index ini membantu pencarian atau pengurutan berdasarkan nama alat, misalnya saat pengguna mencari alat dengan nama tertentu. Kolom <code>nama_alat</code> cocok karena sering dipakai untuk pencarian dan nilainya dapat berulang, misalnya beberapa unit dengan nama alat yang sama.</p>
+        <p>Kolom <code>id_alat</code> biasanya sudah menjadi primary key sehingga database otomatis membuat index untuknya. Index pada <code>nama_alat</code> menambah jalur pencarian yang berguna untuk kebutuhan berbeda. Index biasa tetap mengizinkan nama alat yang sama.</p>
+        <p class="key">Catatan: index B-tree paling membantu pencarian exact match dan prefix seperti <code>nama_alat LIKE 'mikroskop%'</code>, bukan pencarian dengan wildcard di depan seperti <code>LIKE '%mikroskop%'</code>.</p>
+    </section></main>
 </body>
 </html>
