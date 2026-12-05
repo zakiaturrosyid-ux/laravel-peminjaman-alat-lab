@@ -3,74 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tiga Relasi Eloquent — Perpustakaan</title>
+    <title>ERD Peminjaman Alat Laboratorium</title>
     <style>
-        :root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: #172554; background: #f8fafc; }
         * { box-sizing: border-box; }
-        body { margin: 0; padding: 40px 20px; }
-        main { max-width: 960px; margin: auto; }
-        header, section { background: white; border: 1px solid #e2e8f0; border-radius: 18px; padding: 24px; margin-bottom: 18px; box-shadow: 0 8px 24px #0f172a0a; }
-        h1, h2 { margin: 0 0 10px; }
-        p { color: #475569; line-height: 1.65; margin: 8px 0; }
-        .tag { display: inline-block; border-radius: 999px; padding: 5px 10px; background: #f3e8ff; color: #7e22ce; font-size: .8rem; font-weight: 700; }
-        .book { padding: 14px 0; border-top: 1px solid #e2e8f0; }
-        .book:first-of-type { border-top: 0; }
-        .muted { color: #64748b; font-size: .93rem; }
-        ul { margin: 8px 0 0; padding-left: 22px; color: #334155; }
-        a { color: #7e22ce; }
+        body { margin: 0; padding: 32px 20px; color: #172554; background: #f8fafc; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+        main { max-width: 1080px; margin: auto; }
+        header, section { margin-bottom: 20px; padding: 24px; background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; box-shadow: 0 8px 24px #0f172a0a; }
+        h1, h2, h3 { margin-top: 0; }
+        h1 { margin-bottom: 8px; font-size: clamp(1.5rem, 4vw, 2rem); }
+        p { color: #475569; line-height: 1.6; }
+        .diagram { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: center; margin: 24px 0; }
+        .entity { overflow: hidden; border: 1px solid #cbd5e1; border-radius: 12px; background: #fff; }
+        .entity h3 { margin: 0; padding: 12px 14px; color: #fff; background: #4338ca; }
+        .entity ul { margin: 0; padding: 12px 14px 12px 34px; color: #334155; line-height: 1.8; }
+        .relation { grid-column: 1 / -1; padding: 10px 14px; border-left: 4px solid #a78bfa; background: #f5f3ff; border-radius: 8px; color: #3730a3; }
+        .key { font-size: .85rem; color: #64748b; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+        th { background: #f1f5f9; }
+        code { color: #6d28d9; }
+        @media (max-width: 760px) { .diagram { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 480px) { body { padding: 18px 12px; } header, section { padding: 18px; } .diagram { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
 <main>
     <header>
-        <span class="tag">Tugas Relasi Laravel</span>
-        <h1>Relasi Eloquent: Perpustakaan</h1>
-        <p>Contoh ini memakai tiga jenis relasi: satu ke satu, satu ke banyak, dan banyak ke banyak. Data di bawah diambil dari database melalui Eloquent.</p>
+        <h1>ERD Sistem Peminjaman Alat Laboratorium</h1>
+        <p>Rancangan basis data untuk mencatat siswa, alat laboratorium, transaksi peminjaman, dan guru yang mengawasi.</p>
+        <p class="key">PK = Primary Key · FK = Foreign Key</p>
     </header>
-
     <section>
-        <h2>1. One-to-One (satu ke satu)</h2>
-        <p>Satu buku memiliki satu baris detail buku yang menyimpan ISBN dan jumlah halaman. Kolom <code>buku_id</code> pada tabel <code>detail_buku</code> dibuat unik agar satu buku tidak memiliki lebih dari satu detail.</p>
-        @forelse ($bukus as $buku)
-            <div class="book"><strong>{{ $buku->judul }}</strong><div class="muted">ISBN: {{ $buku->detail?->isbn ?? 'Belum diisi' }} · Halaman: {{ $buku->detail?->jumlah_halaman ?? 'Belum diisi' }}</div></div>
-        @empty
-            <p class="muted">Belum ada buku. Jalankan seeder untuk mengisi contoh data.</p>
-        @endforelse
+        <h2>Diagram Entitas dan Relasi</h2>
+        <div class="diagram">
+            <article class="entity"><h3>SISWA</h3><ul><li><code>id_siswa</code> (PK)</li><li>nis (unik)</li><li>nama</li><li>kelas</li><li>jurusan</li><li>no_telepon</li></ul></article>
+            <article class="entity"><h3>PEMINJAMAN</h3><ul><li><code>id_peminjaman</code> (PK)</li><li><code>id_siswa</code> (FK)</li><li><code>id_guru</code> (FK)</li><li>tanggal_pinjam</li><li>tanggal_rencana_kembali</li><li>tanggal_kembali (boleh kosong)</li><li>status</li></ul></article>
+            <article class="entity"><h3>ALAT</h3><ul><li><code>id_alat</code> (PK)</li><li>nama_alat</li><li>kategori</li><li>jumlah_tersedia</li><li>kondisi</li><li>lokasi</li></ul></article>
+            <article class="entity"><h3>GURU_PENGAWAS</h3><ul><li><code>id_guru</code> (PK)</li><li>NIP (unik)</li><li>nama</li><li>no_telepon</li></ul></article>
+            <div class="relation"><strong>SISWA 1 — N PEMINJAMAN</strong>: satu siswa dapat membuat banyak transaksi; satu transaksi dimiliki satu siswa.</div>
+            <div class="relation"><strong>GURU_PENGAWAS 1 — N PEMINJAMAN</strong>: satu guru mengawasi banyak transaksi; tiap transaksi dicatat oleh satu guru.</div>
+            <div class="relation"><strong>PEMINJAMAN N — M ALAT</strong>: satu transaksi dapat memuat banyak alat dan satu alat dapat muncul pada banyak transaksi. Relasi ini memakai tabel detail.</div>
+            <article class="entity"><h3>DETAIL_PEMINJAMAN</h3><ul><li><code>id_detail</code> (PK)</li><li><code>id_peminjaman</code> (FK)</li><li><code>id_alat</code> (FK)</li><li>jumlah</li><li>kondisi_saat_pinjam</li><li>kondisi_saat_kembali</li></ul></article>
+        </div>
+        <p><strong>Catatan:</strong> Relasi banyak-ke-banyak antara PEMINJAMAN dan ALAT dipecah melalui DETAIL_PEMINJAMAN. Pasangan <code>id_peminjaman</code> dan <code>id_alat</code> sebaiknya diberi batasan unik agar alat yang sama tidak tercatat dua kali dalam satu transaksi.</p>
     </section>
-
     <section>
-        <h2>2. One-to-Many (satu ke banyak)</h2>
-        <p>Satu kategori dapat memiliki banyak buku. Setiap buku menyimpan <code>kategori_id</code>, sehingga satu buku hanya berada pada satu kategori.</p>
-        @forelse ($kategoris as $kategori)
-            <div class="book"><strong>{{ $kategori->nama }}</strong>
-                @forelse ($kategori->bukus as $buku)
-                    <span class="muted">{{ $loop->first ? ' — ' : ', ' }}{{ $buku->judul }}</span>
-                @empty
-                    <span class="muted"> — Belum ada buku</span>
-                @endforelse
-            </div>
-        @empty
-            <p class="muted">Belum ada kategori.</p>
-        @endforelse
+        <h2>Ringkasan Kardinalitas</h2>
+        <table><thead><tr><th>Relasi</th><th>Kardinalitas</th><th>Aturan</th></tr></thead><tbody>
+            <tr><td>SISWA — PEMINJAMAN</td><td>1 : N</td><td>FK <code>id_siswa</code> disimpan di PEMINJAMAN.</td></tr>
+            <tr><td>GURU_PENGAWAS — PEMINJAMAN</td><td>1 : N</td><td>FK <code>id_guru</code> disimpan di PEMINJAMAN.</td></tr>
+            <tr><td>PEMINJAMAN — ALAT</td><td>N : M</td><td>Direalisasikan oleh DETAIL_PEMINJAMAN dengan FK ke kedua tabel.</td></tr>
+        </tbody></table>
     </section>
-
-    <section>
-        <h2>3. Many-to-Many (banyak ke banyak)</h2>
-        <p>Satu buku dapat ditulis beberapa penulis, dan satu penulis dapat menulis beberapa buku. Hubungan disimpan pada tabel pivot <code>buku_penulis</code>.</p>
-        @forelse ($bukus as $buku)
-            <div class="book"><strong>{{ $buku->judul }}</strong>
-                @forelse ($buku->penulis as $penulis)
-                    <span class="muted">{{ $loop->first ? ' — ' : ', ' }}{{ $penulis->nama }}</span>
-                @empty
-                    <span class="muted"> — Belum ada penulis</span>
-                @endforelse
-            </div>
-        @empty
-            <p class="muted">Belum ada buku.</p>
-        @endforelse
-    </section>
-
-    <p><a href="{{ url('/') }}">Kembali ke halaman utama</a></p>
 </main>
 </body>
 </html>
