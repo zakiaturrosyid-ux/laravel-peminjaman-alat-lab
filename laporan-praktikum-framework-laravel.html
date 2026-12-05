@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laporan Praktikum Framework Laravel</title>
+<style>
+@page { size: A4; margin: 18mm; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #172554; font-family: Arial, sans-serif; font-size: 11pt; line-height: 1.55; }
+h1, h2, h3 { color: #1e3a8a; }
+h1 { font-size: 25pt; line-height: 1.2; }
+h2 { margin-top: 22px; padding-bottom: 5px; border-bottom: 2px solid #c7d2fe; font-size: 16pt; }
+h3 { margin-bottom: 5px; font-size: 12pt; }
+p { margin: 7px 0; }
+.cover { min-height: 245mm; display: flex; flex-direction: column; justify-content: center; text-align: center; page-break-after: always; }
+.cover .subtitle { color: #475569; font-size: 14pt; }
+.cover .meta { margin: 35px auto; text-align: left; line-height: 2; }
+.page { page-break-before: always; }
+.callout { padding: 12px 15px; background: #eff6ff; border-left: 4px solid #4f46e5; border-radius: 6px; }
+.note { padding: 10px 13px; color: #713f12; background: #fffbeb; border-left: 4px solid #f59e0b; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+th, td { padding: 8px 10px; border: 1px solid #cbd5e1; text-align: left; }
+th { background: #eef2ff; }
+pre { white-space: pre-wrap; padding: 10px 12px; color: #e2e8f0; background: #0f172a; border-radius: 6px; font-size: 9.5pt; }
+figure { margin: 15px 0 20px; page-break-inside: avoid; }
+figure img { display: block; width: 100%; max-height: 205mm; object-fit: contain; border: 1px solid #cbd5e1; }
+figcaption { margin-top: 6px; color: #475569; text-align: center; font-size: 9pt; }
+.small { color: #64748b; font-size: 9pt; }
+@media screen { body { max-width: 850px; margin: 30px auto; padding: 30px; background: white; box-shadow: 0 5px 30px #0f172a20; } .cover { min-height: 850px; } }
+</style>
+</head>
+<body>
+<section class="cover">
+    <p><strong>LAPORAN PRAKTIKUM</strong></p>
+    <h1>INSTALASI DAN VERIFIKASI<br>FRAMEWORK LARAVEL</h1>
+    <p class="subtitle">Praktikum Framework Laravel</p>
+    <div class="meta">
+        Nama: ............................................................<br>
+        Kelas: ............................................................<br>
+        Mata pelajaran: ..................................................
+    </div>
+    <p>5 Desember 2026</p>
+</section>
+
+<section>
+    <h2>1. Tujuan Praktikum</h2>
+    <p>Praktikum ini bertujuan mengenali kebutuhan perangkat lunak Laravel, memeriksa instalasi PHP, Composer, Node.js, dan npm, memahami cara menjalankan proyek Laravel secara lokal, serta memastikan aplikasi dapat dibuka melalui browser.</p>
+    <h2>2. Lingkungan Praktikum</h2>
+    <table>
+        <thead><tr><th>Komponen</th><th>Versi / konfigurasi</th><th>Perintah pemeriksaan</th></tr></thead>
+        <tbody>
+            <tr><td>Laravel Framework</td><td>13.44.1</td><td><code>php artisan --version</code></td></tr>
+            <tr><td>PHP</td><td>8.3.30</td><td><code>php --version</code></td></tr>
+            <tr><td>Composer</td><td>2.10.2</td><td><code>composer --version</code></td></tr>
+            <tr><td>Node.js</td><td>24.15.0</td><td><code>node --version</code></td></tr>
+            <tr><td>npm</td><td>11.12.1</td><td><code>npm --version</code></td></tr>
+            <tr><td>Database lokal</td><td>MySQL, database <code>laravel</code></td><td><code>php artisan about --only=environment</code></td></tr>
+        </tbody>
+    </table>
+    <div class="note"><strong>Catatan kondisi awal:</strong> proyek Laravel sudah tersedia pada <code>C:\laragon\www\laravel-ujian\laravel-ujian</code>. Karena itu praktikum ini memverifikasi instalasi dan menjalankan proyek yang ada, bukan mengklaim membuat instalasi baru dari awal.</div>
+    <h2>3. Langkah Praktikum</h2>
+    <h3>Langkah 1 — Memeriksa perangkat yang dibutuhkan</h3>
+    <p>PHP menjalankan kode Laravel, Composer mengelola paket PHP, sedangkan Node.js dan npm mendukung proses aset frontend. Semua perangkat terdeteksi di terminal.</p>
+    <pre>php --version
+composer --version
+node --version
+npm --version
+php artisan --version</pre>
+    <figure><img src="bukti-versi-framework.png" alt="Bukti versi PHP, Composer, Node.js, npm dan Laravel"><figcaption>Gambar 1. Pemeriksaan versi perangkat lunak melalui terminal.</figcaption></figure>
+</section>
+
+<section class="page">
+    <h3>Langkah 2 — Menyiapkan proyek Laravel</h3>
+    <p>Untuk instalasi baru, Composer dapat membuat proyek Laravel dengan perintah berikut. Pada praktikum ini folder proyek sudah ada, sehingga perintah tersebut dicantumkan sebagai langkah tutorial, bukan dijalankan ulang.</p>
+    <pre>composer create-project laravel/laravel nama-proyek
+cd nama-proyek</pre>
+    <p>Jika proyek sudah tersedia dari repository, buka folder proyek dan pasang dependensi menggunakan <code>composer install</code>.</p>
+    <h3>Langkah 3 — Menyiapkan konfigurasi</h3>
+    <p>File <code>.env</code> menyimpan konfigurasi lokal aplikasi, termasuk nama database. Untuk proyek baru, salin konfigurasi contoh dan buat kunci aplikasi:</p>
+    <pre>copy .env.example .env
+php artisan key:generate</pre>
+    <p>Konfigurasi database harus sesuai dengan MySQL lokal. Dalam proyek ini Laravel menggunakan database <code>laravel</code>. Nilai rahasia pada file <code>.env</code> tidak ditampilkan di laporan.</p>
+    <h3>Langkah 4 — Memeriksa konfigurasi Laravel</h3>
+    <p>Perintah Artisan berikut menampilkan versi framework, PHP, Composer, mode aplikasi, dan URL lokal tanpa menampilkan kunci aplikasi.</p>
+    <pre>php artisan about --only=environment</pre>
+    <figure><img src="bukti-laravel-about.png" alt="Hasil php artisan about"><figcaption>Gambar 2. Informasi environment Laravel dari Artisan.</figcaption></figure>
+    <h3>Langkah 5 — Menjalankan aplikasi</h3>
+    <p>Server pengembangan Laravel dijalankan dengan perintah <code>php artisan serve</code>. Halaman <code>/relasi</code> berhasil dimuat dengan respons HTTP 200.</p>
+    <pre>php artisan serve
+# Buka http://127.0.0.1:8000/relasi</pre>
+    <figure><img src="bukti-laravel-berjalan.png" alt="Halaman Laravel berjalan di browser"><figcaption>Gambar 3. Halaman proyek Laravel terbuka pada server lokal.</figcaption></figure>
+</section>
+
+<section class="page">
+    <h3>Langkah 6 — Memeriksa database lokal</h3>
+    <p>Database lokal dapat dibuka melalui phpMyAdmin. Tabel <code>alat</code> pada database <code>laravel</code> menampilkan kolom sesuai rancangan, dan bagian Indexes menunjukkan primary key serta index pada <code>nama_alat</code>.</p>
+    <figure><img src="bukti-index-nama-alat.png" alt="Struktur tabel alat dan index nama_alat di phpMyAdmin"><figcaption>Gambar 4. Bukti tabel alat dan index nama_alat pada MySQL lokal.</figcaption></figure>
+    <h2>4. Pembahasan</h2>
+    <p>Laravel menyediakan Artisan untuk menjalankan perintah pengembangan seperti melihat konfigurasi dan menyalakan server lokal. Composer menangani dependensi backend. Node.js dan npm tersedia untuk proses aset frontend. File <code>.env</code> memisahkan konfigurasi lokal dari kode aplikasi.</p>
+    <p>Pemeriksaan versi menunjukkan perangkat utama tersedia. Informasi Artisan menunjukkan aplikasi menggunakan Laravel 13.44.1 dan berjalan pada lingkungan lokal. Browser berhasil membuka halaman proyek pada <code>127.0.0.1:8000</code>, sedangkan phpMyAdmin menunjukkan database lokal dapat diakses.</p>
+    <h2>5. Kesimpulan</h2>
+    <p>Praktikum berhasil memverifikasi lingkungan Laravel pada komputer ini. PHP, Composer, Node.js, dan npm telah terpasang; proyek menggunakan Laravel 13.44.1; konfigurasi MySQL lokal tersedia; dan aplikasi berhasil dibuka melalui server pengembangan Laravel. Langkah instalasi awal tetap dapat diulang dengan <code>composer create-project</code> pada folder proyek baru.</p>
+</section>
+</body>
+</html>
